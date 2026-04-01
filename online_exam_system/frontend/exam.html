@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam - Online Exam System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .timer { font-size: 1.5rem; font-weight: bold; color: #ff6b6b; }
+        
+        .question-card {
+            display: none;
+            flex-direction: column;
+        }
+        .question-card.active { display: flex; }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option-label:hover { background: rgba(79, 172, 254, 0.1); border-color: #4facfe; }
+        .option-label input { margin-right: 15px; transform: scale(1.2); }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .subjective-textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+        .subjective-textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+        
+        .question-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .q-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .q-btn.answered { background: #4facfe; color: #1a1a24; }
+        .q-btn.active { border: 2px solid #fff; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <div id="toast">Warning: Modifying the tab or window may result in disqualification.</div>
+
+    <div class="container animate-fade-in">
+        <div class="exam-header card">
+            <div>
+                <h2 id="examNameTitle">Exam</h2>
+                <span id="studentNameDisplay" style="color: #b0b0b0;"></span>
+            </div>
+            <div class="timer" id="timerDisplay">00:00</div>
+        </div>
+
+        <div class="question-nav" id="questionNav"></div>
+
+        <div class="card" style="min-height: 400px; position: relative;">
+            <div id="examContent">Loading questions...</div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" style="visibility: hidden;">Previous</button>
+                <button class="btn btn-secondary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                <button class="btn btn-primary" id="submitBtn" onclick="submitExam()" style="display: none;">Submit Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Proctoring UI Simulation -->
+    <div id="video-container">
+        <video id="proctor-video" autoplay muted></video>
+    </div>
+
+    <script src="./js/exam.js"></script>
+</body>
+</html>

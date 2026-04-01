@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Online Exam System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">ExamProctor | Admin</a>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <h2 class="mb-4">Admin Dashboard</h2>
+        
+        <div class="card" style="margin-bottom: 30px;">
+            <h3>Create New Exam</h3>
+            <form id="createExamForm" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Exam Name</label>
+                    <input type="text" id="examName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration (Minutes)</label>
+                    <input type="number" id="examDuration" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Exam</button>
+            </form>
+            <div id="examMsg" class="mt-4"></div>
+        </div>
+
+        <div class="card">
+            <h3>Add Question to Exam</h3>
+            <form id="addQuestionForm" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Exam ID (Must exist)</label>
+                    <input type="number" id="qExamId" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Question Text</label>
+                    <textarea id="qText" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Question Type</label>
+                    <select id="qType" class="form-control" onchange="toggleMCQFields()" required>
+                        <option value="MCQ">Multiple Choice</option>
+                        <option value="SUBJECTIVE">Subjective</option>
+                    </select>
+                </div>
+                
+                <div id="mcqFields">
+                    <div class="form-group"><label>Option A</label><input type="text" id="qOptA" class="form-control"></div>
+                    <div class="form-group"><label>Option B</label><input type="text" id="qOptB" class="form-control"></div>
+                    <div class="form-group"><label>Option C</label><input type="text" id="qOptC" class="form-control"></div>
+                    <div class="form-group"><label>Option D</label><input type="text" id="qOptD" class="form-control"></div>
+                    <div class="form-group">
+                        <label>Correct Answer (A, B, C, D)</label>
+                        <select id="qCorrect" class="form-control">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary">Add Question</button>
+            </form>
+            <div id="qMsg" class="mt-4"></div>
+        </div>
+    </div>
+
+    <script src="./js/admin.js"></script>
+</body>
+</html>

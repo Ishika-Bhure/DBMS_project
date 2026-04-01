@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Online Exam System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .result-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.2);
+            border-left: 5px solid #4facfe;
+            border-radius: 8px;
+        }
+        .result-card.pass { border-color: #4caf50; }
+        .result-card.fail { border-color: #ff5252; }
+        .result-card.pending { border-color: #ff9800; }
+        
+        .result-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4facfe;
+        }
+        @media print {
+            body { background: white; color: black; }
+            .card { box-shadow: none; border: 1px solid #ddd; }
+            nav, .noprint { display: none; }
+            .result-card { background: #f9f9f9; border-left: 5px solid #000; }
+            h2 { color: black; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar noprint">
+        <a href="dashboard.html" class="logo">ExamProctor</a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in" id="pdf-content">
+        <h2 class="mb-4 text-center">Your Exam Results</h2>
+        <div class="card" id="resultsContainer">
+            <p>Loading results...</p>
+        </div>
+        <div class="text-center mt-4 noprint">
+            <button class="btn btn-primary" onclick="downloadPDF()">Download as PDF</button>
+        </div>
+    </div>
+
+    <script src="./js/result.js"></script>
+</body>
+</html>

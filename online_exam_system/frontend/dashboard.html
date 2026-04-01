@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Online Exam System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .exam-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .exam-info { margin-bottom: 20px; }
+        .exam-title { font-size: 1.2rem; color: #4facfe; margin-bottom: 10px; }
+        .badge {
+            background: rgba(79, 172, 254, 0.2);
+            color: #4facfe;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">ExamProctor</a>
+        <div class="nav-links">
+            <span id="welcomeName" style="margin-right: 20px; color: #b0b0b0;"></span>
+            <a href="result.html">My Results</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <h2>Available Exams</h2>
+        <div class="dashboard-grid" id="examList">
+            <!-- Exams injected here -->
+            <p>Loading exams...</p>
+        </div>
+    </div>
+
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>
